@@ -3,7 +3,7 @@ const currentImports = {};
       let moduleMap = {
 "./TimeLogsSection":()=>{
       dynamicLoadingCss([], false, './TimeLogsSection');
-      return __federation_import('./__federation_expose_TimeLogsSection-fa-52de853a008242bb.js').then(module =>Object.keys(module).every(item => exportSet.has(item)) ? () => module.default : () => module)},
+      return __federation_import('./__federation_expose_TimeLogsSection-fa-e4903bf6bbc229dd.js').then(module =>Object.keys(module).every(item => exportSet.has(item)) ? () => module.default : () => module)},
 "./ProjectTimeTrackingPage":()=>{
       dynamicLoadingCss([], false, './ProjectTimeTrackingPage');
       return __federation_import('./__federation_expose_ProjectTimeTrackingPage-3leoo_mG.js').then(module =>Object.keys(module).every(item => exportSet.has(item)) ? () => module.default : () => module)},
