@@ -1,55 +1,55 @@
-const Gt = "pacaDriveFiles";
-function ge(t) {
-  const e = t?.[Gt];
+const Wt = "pacaDriveFiles";
+function he(t) {
+  const e = t?.[Wt];
   if (Array.isArray(e))
     return e.filter(
       (a) => !!a && typeof a == "object" && typeof a.id == "string"
     );
 }
-function ot(t) {
-  return Array.isArray(t.driveFiles) ? { [Gt]: t.driveFiles } : {};
+function it(t) {
+  return Array.isArray(t.driveFiles) ? { [Wt]: t.driveFiles } : {};
 }
-const me = ["word_count", "price_per_word", "amount"];
-function he(t) {
+const we = ["word_count", "price_per_word", "amount"];
+function Se(t) {
   const e = {};
-  for (const a of me) {
+  for (const a of we) {
     const s = t?.[a], o = typeof s == "number" ? s : typeof s == "string" && s.trim() !== "" ? Number(s) : NaN;
     Number.isFinite(o) && (e[a] = o);
   }
   return Object.keys(e).length ? e : void 0;
 }
-function Pt(t) {
-  return JSON.stringify([t.name ?? "", t.goal ?? null, K(t.startDate), K(t.endDate), t.status ?? "planned"]);
+function Et(t) {
+  return JSON.stringify([t.name ?? "", t.goal ?? null, Y(t.startDate), Y(t.endDate), t.status ?? "planned"]);
 }
-function qt(t) {
+function Qt(t) {
   if (!t || typeof t != "object") return !1;
   const e = t;
   return e.format === "paca-sync" && Array.isArray(e.projects) && Array.isArray(e.tasks);
 }
-const Et = (t) => {
+const Ot = (t) => {
   const e = Date.parse(t ?? "");
   return Number.isNaN(e) ? 0 : e;
-}, mt = (t, e) => Et(t.updatedAt) >= Et(e.updatedAt) ? { ...e, ...t } : { ...t, ...e };
-function Wt(t, e) {
+}, ht = (t, e) => Ot(t.updatedAt) >= Ot(e.updatedAt) ? { ...e, ...t } : { ...t, ...e };
+function Vt(t, e) {
   if (!t) return e;
   if (!e) return t;
   const a = /* @__PURE__ */ new Map();
   for (const o of e.projects) a.set(o.syncId, o);
   for (const o of t.projects) {
     const n = a.get(o.syncId);
-    a.set(o.syncId, n ? mt(o, n) : o);
+    a.set(o.syncId, n ? ht(o, n) : o);
   }
   const s = /* @__PURE__ */ new Map();
   for (const o of e.tasks) s.set(o.syncId, o);
   for (const o of t.tasks) {
     const n = s.get(o.syncId);
-    s.set(o.syncId, n ? mt(o, n) : o);
+    s.set(o.syncId, n ? ht(o, n) : o);
   }
   return {
     // Keep top-level keys Paca does not use (e.g. timeEntries from the offline apps).
     ...e,
     ...t,
-    ...we(t, e),
+    ..._e(t, e),
     format: "paca-sync",
     version: 1,
     exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
@@ -62,7 +62,7 @@ function Wt(t, e) {
     tasks: Array.from(s.values())
   };
 }
-function we(t, e) {
+function _e(t, e) {
   const a = {}, s = [
     ["timeEntries", "id"],
     ["timeLogs", "syncId"],
@@ -75,24 +75,24 @@ function we(t, e) {
     for (const c of d ?? []) i.set(String(c[n]), c);
     for (const c of r ?? []) {
       const f = i.get(String(c[n]));
-      i.set(String(c[n]), f ? mt(c, f) : c);
+      i.set(String(c[n]), f ? ht(c, f) : c);
     }
     a[o] = Array.from(i.values());
   }
   return a;
 }
-function V(t) {
+function Z(t) {
   return JSON.stringify([t.name ?? "", t.description ?? ""]);
 }
-function Ot(t) {
+function Dt(t) {
   return JSON.stringify([
     t.title ?? "",
     t.description ?? null,
     t.importance ?? 0,
     t.tags ?? [],
     t.statusName ?? null,
-    K(t.startDate),
-    K(t.dueDate),
+    Y(t.startDate),
+    Y(t.dueDate),
     t.fields ?? null,
     t.driveFiles ? t.driveFiles.map((e) => e.id) : null,
     ...t.typeName !== void 0 ? [t.typeName] : [],
@@ -101,36 +101,36 @@ function Ot(t) {
     ...t.sprintSyncId !== void 0 ? ["s:" + (t.sprintSyncId ?? "")] : []
   ]);
 }
-function K(t) {
+function Y(t) {
   if (!t) return null;
   const e = Date.parse(t);
   return Number.isNaN(e) ? null : new Date(e).toISOString().slice(0, 10);
 }
-function Dt(t) {
+function xt(t) {
   return JSON.stringify([
     t.taskSyncId ?? "",
     (t.date ?? "").slice(0, 10),
-    Qt(t),
+    Zt(t),
     t.note ?? ""
   ]);
 }
-function Qt(t) {
+function Zt(t) {
   const e = Number(t.minutes);
   if (Number.isFinite(e) && e > 0) return Math.round(e);
   const a = Number(t.seconds);
   return Number.isFinite(a) && a > 0 ? Math.max(1, Math.round(a / 60)) : 0;
 }
-const Se = "https://api.github.com", _e = "paca.sync.github";
-function L() {
+const Ie = "https://api.github.com", je = "paca.sync.github";
+function C() {
   try {
-    const t = localStorage.getItem(_e), e = t ? JSON.parse(t) : null;
+    const t = localStorage.getItem(je), e = t ? JSON.parse(t) : null;
     return e && e.repo && e.token ? e : null;
   } catch {
     return null;
   }
 }
-async function ht(t, e, a = {}) {
-  return await fetch(`${Se}${e}`, {
+async function wt(t, e, a = {}) {
+  return await fetch(`${Ie}${e}`, {
     ...a,
     cache: "no-store",
     headers: {
@@ -141,128 +141,128 @@ async function ht(t, e, a = {}) {
     }
   });
 }
-function wt(t, e) {
+function St(t, e) {
   throw t.status === 401 ? new Error("توکن گیت‌هاب نامعتبر یا منقضی است") : t.status === 403 ? new Error("توکن اجازهٔ دسترسی ندارد (Contents: Read and write لازم است)") : t.status === 404 ? new Error("مخزن پیدا نشد یا توکن به آن دسترسی ندارد") : new Error(`${e}: GitHub ${t.status}`);
 }
-const Vt = (t) => t.split("/").map(encodeURIComponent).join("/");
-function Ie(t) {
+const Xt = (t) => t.split("/").map(encodeURIComponent).join("/");
+function ke(t) {
   const e = new TextEncoder().encode(t);
   let a = "";
   for (let s = 0; s < e.length; s += 32768)
     a += String.fromCharCode(...e.subarray(s, s + 32768));
   return btoa(a);
 }
-const St = "paca-sync.json.gz", Tt = () => typeof CompressionStream < "u" && typeof DecompressionStream < "u", Zt = "paca.sync.github.legacy-etag";
-async function je(t) {
+const _t = "paca-sync.json.gz", Nt = () => typeof CompressionStream < "u" && typeof DecompressionStream < "u", te = "paca.sync.github.legacy-etag";
+async function $e(t) {
   const e = new Blob([t]).stream().pipeThrough(new CompressionStream("gzip"));
   return new Uint8Array(await new Response(e).arrayBuffer());
 }
-async function ke(t) {
+async function be(t) {
   const e = new Blob([t]).stream().pipeThrough(new DecompressionStream("gzip"));
   return await new Response(e).text();
 }
-function $e(t) {
+function Ae(t) {
   let e = "";
   for (let a = 0; a < t.length; a += 32768) e += String.fromCharCode(...t.subarray(a, a + 32768));
   return btoa(e);
 }
-function be(t) {
+function Te(t) {
   const e = atob(t.replace(/\s/g, "")), a = new Uint8Array(e.length);
   for (let s = 0; s < e.length; s++) a[s] = e.charCodeAt(s);
   return a;
 }
-async function Z(t, e, a) {
-  const s = await ht(
+async function X(t, e, a) {
+  const s = await wt(
     t.token,
-    `/repos/${t.repo}/contents/${Vt(e)}?ref=${encodeURIComponent(t.branch || "main")}`,
+    `/repos/${t.repo}/contents/${Xt(e)}?ref=${encodeURIComponent(t.branch || "main")}`,
     a ? { headers: { "If-None-Match": a } } : {}
   );
   if (s.status === 304) return { state: "same" };
   if (s.status === 404) return { state: "missing" };
-  s.ok || wt(s, "read");
+  s.ok || St(s, "read");
   const o = s.headers.get("ETag") ?? "", n = await s.json();
-  if (n.content && n.encoding === "base64") return { state: "new", bytes: be(n.content), sha: n.sha, etag: o };
-  const r = await ht(t.token, `/repos/${t.repo}/git/blobs/${n.sha}`, {
+  if (n.content && n.encoding === "base64") return { state: "new", bytes: Te(n.content), sha: n.sha, etag: o };
+  const r = await wt(t.token, `/repos/${t.repo}/git/blobs/${n.sha}`, {
     headers: { Accept: "application/vnd.github.raw+json" }
   });
-  return r.ok || wt(r, "read"), { state: "new", bytes: new Uint8Array(await r.arrayBuffer()), sha: n.sha, etag: o };
+  return r.ok || St(r, "read"), { state: "new", bytes: new Uint8Array(await r.arrayBuffer()), sha: n.sha, etag: o };
 }
-let J = null, F = null, E = null, X = !1, D = null;
-const tt = (t, e) => `${t.repo}@${t.branch}:${e}`;
-function Ae() {
-  return !!L() && Tt() && X;
+let J = null, U = null, E = null, tt = !1, D = null;
+const et = (t, e) => `${t.repo}@${t.branch}:${e}`;
+function Ne() {
+  return !!C() && Nt() && tt;
 }
-function Te(t) {
+function ve(t) {
   try {
-    const e = JSON.parse(localStorage.getItem(Zt) || "null");
-    return e && e.key === tt(t, t.path) ? String(e.etag) : null;
+    const e = JSON.parse(localStorage.getItem(te) || "null");
+    return e && e.key === et(t, t.path) ? String(e.etag) : null;
   } catch {
     return null;
   }
 }
-function Xt(t, e) {
+function ee(t, e) {
   try {
-    localStorage.setItem(Zt, JSON.stringify({ key: tt(t, t.path), etag: e }));
+    localStorage.setItem(te, JSON.stringify({ key: et(t, t.path), etag: e }));
   } catch {
   }
 }
-const _t = (t) => new TextDecoder().decode(t);
-async function te(t) {
-  const e = tt(t, t.path), a = F && F.key === e ? F : null, s = await Z(t, t.path, a?.etag);
+const It = (t) => new TextDecoder().decode(t);
+async function ne(t) {
+  const e = et(t, t.path), a = U && U.key === e ? U : null, s = await X(t, t.path, a?.etag);
   if (s.state === "same" && a)
     return E = a.sha, a.text;
   if (s.state === "missing")
-    return E = null, F = null, "";
-  if (s.state !== "new") return te({ ...t });
-  const o = _t(s.bytes);
-  return F = { key: e, etag: s.etag, sha: s.sha, text: o }, E = s.sha, o;
+    return E = null, U = null, "";
+  if (s.state !== "new") return ne({ ...t });
+  const o = It(s.bytes);
+  return U = { key: e, etag: s.etag, sha: s.sha, text: o }, E = s.sha, o;
 }
-function xt(t) {
+function Ct(t) {
   try {
     const e = JSON.parse(t);
-    return qt(e) ? e : null;
+    return Qt(e) ? e : null;
   } catch {
     return null;
   }
 }
-async function ee() {
-  const t = L();
+async function se() {
+  const t = C();
   if (!t) throw new Error("unlinked");
-  if (!Tt()) return te(t);
-  const e = tt(t, St), a = J && J.key === e ? J : null, s = Te(t), [o, n] = await Promise.all([Z(t, St, a?.etag), Z(t, t.path, s)]);
+  if (!Nt()) return ne(t);
+  const e = et(t, _t), a = J && J.key === e ? J : null, s = ve(t), [o, n] = await Promise.all([X(t, _t, a?.etag), X(t, t.path, s)]);
   let r = null;
   if (o.state === "same" && a)
     r = a.text, E = a.sha;
   else if (o.state === "new")
-    r = a && a.sha === o.sha ? a.text : await ke(o.bytes), J = { key: e, etag: o.etag, sha: o.sha, text: r }, E = o.sha;
+    r = a && a.sha === o.sha ? a.text : await be(o.bytes), J = { key: e, etag: o.etag, sha: o.sha, text: r }, E = o.sha;
   else {
     if (o.state === "same")
-      return J = null, ee();
+      return J = null, se();
     E = null, J = null;
   }
-  X = !1, D = null;
+  tt = !1, D = null;
   let d = null;
   if (n.state === "new")
-    d = _t(n.bytes), D = n.etag;
+    d = It(n.bytes), D = n.etag;
   else if (n.state === "same" && r === null) {
-    const i = await Z(t, t.path);
-    i.state === "new" && (d = _t(i.bytes), D = i.etag);
+    const i = await X(t, t.path);
+    i.state === "new" && (d = It(i.bytes), D = i.etag);
   }
   if (r === null)
-    return (d !== null || n.state !== "missing") && (X = !0), d ?? "";
+    return (d !== null || n.state !== "missing") && (tt = !0), d ?? "";
   if (d !== null) {
-    const i = xt(r), c = xt(d);
+    const i = Ct(r), c = Ct(d);
     if (i && c) {
-      const f = Wt(i, c), m = JSON.stringify(f);
+      const f = Vt(i, c), m = JSON.stringify(f);
       if (m !== r)
-        return X = !0, console.info("[paca-sync] merged the old paca-sync.json written by an older build"), m;
+        return tt = !0, console.info("[paca-sync] merged the old paca-sync.json written by an older build"), m;
     }
-    D && Xt(t, D), D = null;
+    D && ee(t, D), D = null;
   }
   return r;
 }
 async function Lt(t, e, a, s) {
-  return ht(t.token, `/repos/${t.repo}/contents/${Vt(e)}`, {
+  return wt(t.token, `/repos/${t.repo}/contents/${Xt(e)}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -273,24 +273,24 @@ async function Lt(t, e, a, s) {
     })
   });
 }
-async function Ne(t) {
-  const e = L();
+async function Pe(t) {
+  const e = C();
   if (!e) throw new Error("unlinked");
-  const a = Tt(), s = a ? St : e.path, o = a ? $e(await je(t)) : Ie(t);
+  const a = Nt(), s = a ? _t : e.path, o = a ? Ae(await $e(t)) : ke(t);
   let n = await Lt(e, s, o, E);
   if (n.status === 409 || n.status === 422) {
-    const c = await Z(e, s);
+    const c = await X(e, s);
     E = c.state === "new" ? c.sha : null, n = await Lt(e, s, o, E);
   }
-  n.ok || wt(n, "write"), E = (await n.json()).content?.sha ?? null;
-  const d = tt(e, s), i = E ? { key: d, etag: "", sha: E, text: t } : null;
-  a ? (J = i, X = !1, D && Xt(e, D), D = null) : F = i;
+  n.ok || St(n, "write"), E = (await n.json()).content?.sha ?? null;
+  const d = et(e, s), i = E ? { key: d, etag: "", sha: E, text: t } : null;
+  a ? (J = i, tt = !1, D && ee(e, D), D = null) : U = i;
 }
-function ne() {
-  return L() ? "github" : ce() ? "drive" : null;
+function ae() {
+  return C() ? "github" : le() ? "drive" : null;
 }
-const M = "https://www.googleapis.com/drive/v3", ve = "https://www.googleapis.com/upload/drive/v3", Bt = "Paca", ft = "paca-sync.json", Ct = "application/vnd.google-apps.folder", Y = "paca.sync.token", se = "paca.sync.link", Pe = "paca.sync.auto", Ee = "paca.sync.status";
-function it(t, e) {
+const R = "https://www.googleapis.com/drive/v3", Ee = "https://www.googleapis.com/upload/drive/v3", Bt = "Paca", pt = "paca-sync.json", Jt = "application/vnd.google-apps.folder", G = "paca.sync.token", oe = "paca.sync.link", Oe = "paca.sync.auto", De = "paca.sync.status";
+function rt(t, e) {
   try {
     const a = t.getItem(e);
     return a ? JSON.parse(a) : null;
@@ -298,100 +298,100 @@ function it(t, e) {
     return null;
   }
 }
-function rt(t, e, a) {
+function ct(t, e, a) {
   try {
     t.setItem(e, JSON.stringify(a));
   } catch {
   }
 }
-let P = it(sessionStorage, Y) ?? it(localStorage, Y);
-function It() {
+let P = rt(sessionStorage, G) ?? rt(localStorage, G);
+function jt() {
   return P && P.value && P.exp - 6e4 > Date.now() ? P.value : null;
 }
-function ae() {
-  return L() ? !0 : !!(P && P.value && P.exp - 6e4 > Date.now()) || lt();
+function ie() {
+  return C() ? !0 : !!(P && P.value && P.exp - 6e4 > Date.now()) || ut();
 }
-const Oe = "paca.google.desktop", jt = "paca.google.refresh", De = "https://oauth2.googleapis.com/token";
-function oe() {
+const xe = "paca.google.desktop", kt = "paca.google.refresh", Ce = "https://oauth2.googleapis.com/token";
+function re() {
   return window.pacaNative;
 }
-function ie() {
-  const t = it(localStorage, Oe);
+function ce() {
+  const t = rt(localStorage, xe);
   return t && t.id && t.secret ? t : null;
 }
-function xe() {
-  return !!(localStorage.getItem(jt) && ie());
+function Le() {
+  return !!(localStorage.getItem(kt) && ce());
 }
-let re = localStorage.getItem("paca.google.nativeSilent") === "1";
-function lt() {
-  return xe() || !!oe() && re;
+let de = localStorage.getItem("paca.google.nativeSilent") === "1";
+function ut() {
+  return Le() || !!re() && de;
 }
-function Jt(t, e) {
-  P = { value: t, exp: Date.now() + Math.max(60, Number(e) || 3600) * 1e3 }, rt(sessionStorage, Y, P), rt(localStorage, Y, P);
+function Mt(t, e) {
+  P = { value: t, exp: Date.now() + Math.max(60, Number(e) || 3600) * 1e3 }, ct(sessionStorage, G, P), ct(localStorage, G, P);
 }
-let q = null;
-function Nt() {
-  return q || (q = (async () => {
+let W = null;
+function vt() {
+  return W || (W = (async () => {
     try {
-      const t = localStorage.getItem(jt), e = ie();
+      const t = localStorage.getItem(kt), e = ce();
       if (t && e) {
-        const o = await (await fetch(De, {
+        const o = await (await fetch(Ce, {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams({ client_id: e.id, client_secret: e.secret, refresh_token: t, grant_type: "refresh_token" })
         })).json().catch(() => ({}));
-        return o.access_token ? (Jt(o.access_token, o.expires_in || 3600), !0) : ((o.error === "invalid_grant" || o.error === "invalid_client" || o.error === "unauthorized_client") && localStorage.removeItem(jt), !1);
+        return o.access_token ? (Mt(o.access_token, o.expires_in || 3600), !0) : ((o.error === "invalid_grant" || o.error === "invalid_client" || o.error === "unauthorized_client") && localStorage.removeItem(kt), !1);
       }
-      const a = oe();
+      const a = re();
       if (a) {
         const s = await a("googleToken", "0").catch(() => "");
         if (s)
-          return Jt(s, 3300), !0;
-        re = !1, localStorage.removeItem("paca.google.nativeSilent");
+          return Mt(s, 3300), !0;
+        de = !1, localStorage.removeItem("paca.google.nativeSilent");
       }
       return !1;
     } catch {
       return !1;
     } finally {
-      window.setTimeout(() => q = null, 0);
+      window.setTimeout(() => W = null, 0);
     }
-  })(), q);
+  })(), W);
 }
-async function Le() {
-  const t = It();
-  return t || (lt() && await Nt() ? It() : null);
+async function Be() {
+  const t = jt();
+  return t || (ut() && await vt() ? jt() : null);
 }
 window.setInterval(() => {
-  lt() && (!P || P.exp - 5 * 6e4 < Date.now()) && Nt();
+  ut() && (!P || P.exp - 5 * 6e4 < Date.now()) && vt();
 }, 6e4);
-lt() && !It() && Nt();
-async function Be() {
-  const t = await Le();
+ut() && !jt() && vt();
+async function Je() {
+  const t = await Be();
   if (t) return t;
   throw new Error("auth");
 }
-function et() {
-  return L() ? { folderId: "", fileId: "github" } : ce();
+function nt() {
+  return C() ? { folderId: "", fileId: "github" } : le();
 }
-function ce() {
-  const t = it(localStorage, se);
+function le() {
+  const t = rt(localStorage, oe);
   return t && t.fileId ? t : null;
 }
-function Ce(t) {
-  rt(localStorage, se, t);
+function Me(t) {
+  ct(localStorage, oe, t);
 }
-function Je() {
+function Re() {
   try {
-    return localStorage.getItem(Pe) !== "false";
+    return localStorage.getItem(Oe) !== "false";
   } catch {
     return !0;
   }
 }
-function Me(t) {
-  rt(localStorage, Ee, t);
+function Fe(t) {
+  ct(localStorage, De, t);
 }
-async function C(t, e = {}) {
-  const a = await Be(), s = await fetch(t, {
+async function B(t, e = {}) {
+  const a = await Je(), s = await fetch(t, {
     ...e,
     cache: "no-store",
     headers: { ...e.headers ?? {}, Authorization: `Bearer ${a}` }
@@ -399,7 +399,7 @@ async function C(t, e = {}) {
   if (s.status === 401) {
     P = null;
     try {
-      sessionStorage.removeItem(Y), localStorage.removeItem(Y);
+      sessionStorage.removeItem(G), localStorage.removeItem(G);
     } catch {
     }
     throw new Error("auth");
@@ -407,37 +407,37 @@ async function C(t, e = {}) {
   if (!s.ok) throw new Error(`drive ${s.status}`);
   return s;
 }
-const Re = (t, e) => `${M}/files?${new URLSearchParams({
+const Ue = (t, e) => `${R}/files?${new URLSearchParams({
   q: t,
   fields: e,
   spaces: "drive",
   pageSize: "10"
 }).toString()}`;
-async function pt(t, e) {
-  return (await (await C(Re(t, e))).json()).files ?? [];
+async function yt(t, e) {
+  return (await (await B(Ue(t, e))).json()).files ?? [];
 }
-async function Fe() {
-  const e = (await (await C(`${M}/about?fields=user(emailAddress)`)).json()).user?.emailAddress;
-  let s = (await pt(
-    `name = '${Bt}' and mimeType = '${Ct}' and 'root' in parents and trashed = false`,
+async function ze() {
+  const e = (await (await B(`${R}/about?fields=user(emailAddress)`)).json()).user?.emailAddress;
+  let s = (await yt(
+    `name = '${Bt}' and mimeType = '${Jt}' and 'root' in parents and trashed = false`,
     "files(id)"
   ))[0]?.id;
-  s || (s = (await (await C(`${M}/files?fields=id`, {
+  s || (s = (await (await B(`${R}/files?fields=id`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: Bt, mimeType: Ct })
+    body: JSON.stringify({ name: Bt, mimeType: Jt })
   })).json()).id);
-  let n = (await pt(
-    `name = '${ft}' and '${s}' in parents and trashed = false`,
+  let n = (await yt(
+    `name = '${pt}' and '${s}' in parents and trashed = false`,
     "files(id)"
   ))[0]?.id;
   if (!n) {
-    const d = await pt(
-      `name = '${ft}' and 'root' in parents and trashed = false`,
+    const d = await yt(
+      `name = '${pt}' and 'root' in parents and trashed = false`,
       "files(id)"
     );
-    d[0] && (await C(
-      `${M}/files/${d[0].id}?addParents=${s}&removeParents=root&fields=id`,
+    d[0] && (await B(
+      `${R}/files/${d[0].id}?addParents=${s}&removeParents=root&fields=id`,
       {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -445,51 +445,65 @@ async function Fe() {
       }
     ), n = d[0].id);
   }
-  n || (n = (await (await C(`${M}/files?fields=id`, {
+  n || (n = (await (await B(`${R}/files?fields=id`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      name: ft,
+      name: pt,
       parents: [s],
       mimeType: "application/json"
     })
   })).json()).id);
   const r = { folderId: s, fileId: n, email: e };
-  return Ce(r), r;
+  return Me(r), r;
 }
-function Mt() {
-  return L() ? Ae() : !1;
+function Rt() {
+  return C() ? Ne() : !1;
 }
-async function Ue() {
-  if (L()) return ee();
-  const t = et();
+let M = null;
+async function Ft(t) {
+  const e = await (await B(`${R}/files/${t}?fields=md5Checksum,size`)).json();
+  if (e.md5Checksum && M && M.fileId === t && M.md5 === e.md5Checksum)
+    return M.text;
+  const s = await (await B(`${R}/files/${t}?alt=media`)).text();
+  return M = e.md5Checksum ? { fileId: t, md5: e.md5Checksum, text: s } : null, s;
+}
+async function He() {
+  if (C()) return se();
+  const t = nt();
   if (!t) throw new Error("unlinked");
   try {
-    return await (await C(`${M}/files/${t.fileId}?alt=media`)).text();
+    return await Ft(t.fileId);
   } catch (e) {
     if (String(e?.message).includes("404")) {
-      const a = await Fe();
-      return await (await C(`${M}/files/${a.fileId}?alt=media`)).text();
+      const a = await ze();
+      return await Ft(a.fileId);
     }
     throw e;
   }
 }
-async function ze(t) {
-  if (L()) return Ne(t);
-  const e = et();
+async function Ke(t) {
+  if (C()) return Pe(t);
+  const e = nt();
   if (!e) throw new Error("unlinked");
-  await C(
-    `${ve}/files/${e.fileId}?uploadType=media&fields=id`,
+  const a = await B(
+    `${Ee}/files/${e.fileId}?uploadType=media&fields=id,md5Checksum`,
     {
       method: "PATCH",
       headers: { "Content-Type": "application/json; charset=utf-8" },
       body: t
     }
   );
+  try {
+    const s = await a.json();
+    M = s.md5Checksum ? { fileId: e.fileId, md5: s.md5Checksum, text: t } : null;
+  } catch {
+    M = null;
+  }
 }
-let st = null;
-function He() {
-  if (st) return st;
+let at = null;
+function Ye() {
+  if (at) return at;
   const t = [document.getElementById("root"), document.getElementById("app"), document.body.firstElementChild];
   for (const e of t) {
     if (!e) continue;
@@ -501,15 +515,15 @@ function He() {
       if (o += 1, !n) continue;
       const r = n.memoizedProps?.client;
       if (r && typeof r.invalidateQueries == "function")
-        return st = r, st;
+        return at = r, at;
       n.sibling && s.push(n.sibling), n.child && s.push(n.child), s.length > 5e3 && (s = s.slice(-5e3));
     }
   }
   return null;
 }
-function Ke() {
+function Ge() {
   try {
-    const t = He();
+    const t = Ye();
     t && t.invalidateQueries();
   } catch {
   }
@@ -518,7 +532,7 @@ function Ke() {
   } catch {
   }
 }
-async function Rt() {
+async function Ut() {
   const t = globalThis;
   if (!t.__pacaDb || !t.__pacaPg?.run || t.__pacaPgClosed) return null;
   try {
@@ -530,7 +544,7 @@ async function Rt() {
     return null;
   }
 }
-function de(t) {
+function ue(t) {
   let e = 2166136261, a = 0;
   for (let s = 0; s < t.length; s += 1) {
     const o = t.charCodeAt(s);
@@ -538,7 +552,7 @@ function de(t) {
   }
   return `${t.length}:${(e >>> 0).toString(36)}:${(a >>> 0).toString(36)}`;
 }
-const Ye = [
+const qe = [
   "projects",
   "tasks",
   "plugin_data_com_paca_time_logging.task_time_logs",
@@ -549,13 +563,13 @@ const Ye = [
   "custom_field_definitions",
   "project_members"
 ];
-async function le() {
+async function fe() {
   const t = globalThis;
   if (!t.__pacaDb || !t.__pacaPg?.run || t.__pacaPgClosed) return null;
   try {
     return await t.__pacaPg.run(async () => {
       const e = [];
-      for (const a of Ye) {
+      for (const a of qe) {
         if (!(await t.__pacaDb.query("SELECT to_regclass($1) IS NOT NULL AS ok", [a])).rows?.[0]?.ok) {
           e.push(`${a}:-`);
           continue;
@@ -571,10 +585,10 @@ async function le() {
     return null;
   }
 }
-const Ge = "/api/v1", v = "pacaSyncId", U = "pacaSyncSeen", z = "pacaSyncUpdatedAt", kt = "pacaSyncTimeLogs", $t = "pacaSyncSprints", ct = "com.paca.time-logging";
+const We = "/api/v1", v = "pacaSyncId", z = "pacaSyncSeen", H = "pacaSyncUpdatedAt", $t = "pacaSyncTimeLogs", bt = "pacaSyncSprints", dt = "com.paca.time-logging";
 class _ extends Error {
 }
-async function ue(t) {
+async function pe(t) {
   try {
     const e = await S(`/projects/${t}/task-types`);
     return Array.isArray(e) ? e : e.items ?? [];
@@ -583,7 +597,7 @@ async function ue(t) {
     return [];
   }
 }
-async function qe(t) {
+async function Qe(t) {
   const e = [];
   let a = null;
   try {
@@ -599,9 +613,9 @@ async function qe(t) {
   }
   return e;
 }
-const Ft = 45e3;
+const zt = 45e3;
 async function S(t, e) {
-  const a = fetch(`${Ge}${t}`, {
+  const a = fetch(`${We}${t}`, {
     ...e,
     credentials: "same-origin",
     headers: {
@@ -613,8 +627,8 @@ async function S(t, e) {
     a,
     new Promise(
       (n, r) => setTimeout(
-        () => r(new Error(`پاکا به درخواست ${t.split("?")[0]} پس از ${Ft / 1e3} ثانیه جواب نداد`)),
-        Ft
+        () => r(new Error(`پاکا به درخواست ${t.split("?")[0]} پس از ${zt / 1e3} ثانیه جواب نداد`)),
+        zt
       )
     )
   ]);
@@ -632,7 +646,7 @@ async function S(t, e) {
   const o = await s.json();
   return o?.data ?? o;
 }
-async function We() {
+async function Ve() {
   const t = [];
   let e = 1;
   for (; ; ) {
@@ -646,16 +660,16 @@ async function We() {
   }
   return t;
 }
-let yt = !0;
-async function Qe(t) {
+let gt = !0;
+async function Ze(t) {
   try {
-    return await Ut(t, yt);
+    return await Ht(t, gt);
   } catch (e) {
-    if (!yt || e instanceof _) throw e;
-    return yt = !1, Ut(t, !1);
+    if (!gt || e instanceof _) throw e;
+    return gt = !1, Ht(t, !1);
   }
 }
-async function Ut(t, e) {
+async function Ht(t, e) {
   const a = [];
   let s = null;
   for (; ; ) {
@@ -668,7 +682,7 @@ async function Ut(t, e) {
   }
   return a;
 }
-async function Ve(t) {
+async function Xe(t) {
   try {
     const e = await S(
       `/projects/${t}/task-statuses`
@@ -679,7 +693,7 @@ async function Ve(t) {
     return [];
   }
 }
-async function Ze(t) {
+async function tn(t) {
   try {
     const e = await S(
       `/projects/${t}/members?page_size=100`
@@ -690,15 +704,15 @@ async function Ze(t) {
     return [];
   }
 }
-const zt = (t) => t && (t.full_name || t.agent_name || t.username) || "";
-async function Xe(t, e) {
-  const a = await tn(t);
+const Kt = (t) => t && (t.full_name || t.agent_name || t.username) || "";
+async function en(t, e) {
+  const a = await nn(t);
   if (a) return a;
   const s = [];
   for (const o of e)
     try {
       const n = await S(
-        `/plugins/${ct}/projects/${t}/tasks/${o}/time-logs`
+        `/plugins/${dt}/projects/${t}/tasks/${o}/time-logs`
       );
       s.push(...Array.isArray(n) ? n : n?.logs ?? []);
     } catch (n) {
@@ -707,13 +721,13 @@ async function Xe(t, e) {
     }
   return s;
 }
-async function tn(t) {
+async function nn(t) {
   const e = [];
   for (let a = 1; a <= 200; a += 1) {
     let s;
     try {
       s = await S(
-        `/plugins/${ct}/projects/${t}/time-logs?page_size=100&page=${a}`
+        `/plugins/${dt}/projects/${t}/time-logs?page_size=100&page=${a}`
       );
     } catch (r) {
       if (r instanceof _) throw r;
@@ -726,36 +740,36 @@ async function tn(t) {
   }
   return e;
 }
-function H() {
+function K() {
   return typeof crypto < "u" && "randomUUID" in crypto ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (t) => {
     const e = Math.random() * 16 | 0;
     return (t === "x" ? e : e & 3 | 8).toString(16);
   });
 }
-async function en(t) {
-  const e = await We(), a = [], s = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map();
+async function sn(t) {
+  const e = await Ve(), a = [], s = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map();
   let d = [], i = !1;
   for (let u = 0; u < e.length; u += 1) {
-    const p = e[u].id, y = await Qe(p);
-    if (a.push(...y), s.set(p, await Ve(p)), o.set(p, await ue(p)), n.set(p, await qe(p)), d) {
-      const j = y.length ? await Xe(p, y.map((N) => N.id)) : [];
-      j === null ? d = null : y.length && (i = !0, d.push(...j), j.length && r.set(p, await Ze(p)));
+    const p = e[u].id, y = await Ze(p);
+    if (a.push(...y), s.set(p, await Xe(p)), o.set(p, await pe(p)), n.set(p, await Qe(p)), d) {
+      const j = y.length ? await en(p, y.map((N) => N.id)) : [];
+      j === null ? d = null : y.length && (i = !0, d.push(...j), j.length && r.set(p, await tn(p)));
     }
     t?.(u + 1, e.length);
   }
   const c = [], f = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Map(), l = (/* @__PURE__ */ new Date()).toISOString();
   for (const u of e) {
-    const p = { ...u.settings ?? {} }, y = V({
+    const p = { ...u.settings ?? {} }, y = Z({
       name: u.name,
       description: u.description ?? "",
       createdAt: u.created_at,
       updatedAt: u.created_at
     });
     let j = !1, N = typeof p[v] == "string" ? p[v] : "";
-    N || (N = H(), p[v] = N, j = !0);
-    const b = typeof p[U] == "string" ? p[U] : null;
+    N || (N = K(), p[v] = N, j = !0);
+    const b = typeof p[z] == "string" ? p[z] : null;
     let O;
-    b === null ? (p[U] = y, p[z] = u.created_at, O = u.created_at, j = !0) : b !== y ? (p[U] = y, p[z] = l, O = l, j = !0) : O = typeof p[z] == "string" ? p[z] : u.created_at, j && (await S(`/projects/${u.id}`, {
+    b === null ? (p[z] = y, p[H] = u.created_at, O = u.created_at, j = !0) : b !== y ? (p[z] = y, p[H] = l, O = l, j = !0) : O = typeof p[H] == "string" ? p[H] : u.created_at, j && (await S(`/projects/${u.id}`, {
       method: "PATCH",
       body: JSON.stringify({ settings: p })
     }), u.settings = p), m.set(u.id, N), f.set(N, u), c.push({
@@ -768,7 +782,7 @@ async function en(t) {
   }
   const g = [], h = /* @__PURE__ */ new Map(), A = /* @__PURE__ */ new Map();
   for (const u of e) {
-    const p = u.settings?.[$t] ?? {};
+    const p = u.settings?.[bt] ?? {};
     for (const y of n.get(u.id) ?? []) {
       const j = typeof p[y.id] == "string" ? p[y.id] : y.id;
       A.set(y.id, j), h.set(j, y), g.push({
@@ -789,8 +803,8 @@ async function en(t) {
     const p = { ...u.custom_fields ?? {} };
     let y = typeof p[v] == "string" ? p[v] : "";
     if (!y) {
-      y = H();
-      const R = await S(
+      y = K();
+      const F = await S(
         `/projects/${u.project_id}/tasks/${u.id}`,
         {
           method: "PATCH",
@@ -799,12 +813,12 @@ async function en(t) {
           })
         }
       );
-      R?.updated_at && (u.updated_at = R.updated_at);
+      F?.updated_at && (u.updated_at = F.updated_at);
     }
     $.set(y, u);
     const j = (s.get(u.project_id) ?? []).find(
-      (R) => R.id === u.status_id
-    ), N = (u.assignees ?? []).map(zt).filter(Boolean), b = {
+      (F) => F.id === u.status_id
+    ), N = (u.assignees ?? []).map(Kt).filter(Boolean), b = {
       syncId: y,
       projectSyncId: m.get(u.project_id) ?? "",
       title: u.title,
@@ -815,12 +829,12 @@ async function en(t) {
       updatedAt: u.updated_at ?? u.created_at,
       startDate: u.start_date ?? null,
       dueDate: u.due_date ?? null
-    }, O = he(u.custom_fields);
+    }, O = Se(u.custom_fields);
     O && (b.fields = O);
-    const G = ge(u.custom_fields);
-    G && (b.driveFiles = G), j && (b.statusName = j.name, b.statusCategory = j.category), u.assignees && (b.assignee = N[0] ?? null, b.assignees = N);
-    const nt = (o.get(u.project_id) ?? []).find((R) => R.id === u.task_type_id);
-    b.typeName = nt ? nt.name : null, b.storyPoints = typeof u.story_points == "number" ? u.story_points : null, b.sprintSyncId = u.sprint_id ? A.get(u.sprint_id) ?? null : null, I.push(b);
+    const q = he(u.custom_fields);
+    q && (b.driveFiles = q), j && (b.statusName = j.name, b.statusCategory = j.category), u.assignees && (b.assignee = N[0] ?? null, b.assignees = N);
+    const st = (o.get(u.project_id) ?? []).find((F) => F.id === u.task_type_id);
+    b.typeName = st ? st.name : null, b.storyPoints = typeof u.story_points == "number" ? u.story_points : null, b.sprintSyncId = u.sprint_id ? A.get(u.sprint_id) ?? null : null, I.push(b);
   }
   {
     const u = /* @__PURE__ */ new Map();
@@ -830,17 +844,17 @@ async function en(t) {
       j.parentSyncId = p.parent_task_id ? u.get(p.parent_task_id) ?? null : null;
     });
   }
-  const k = new Map(a.map((u) => [u.id, u])), T = new Map(e.map((u) => [u.id, u])), B = /* @__PURE__ */ new Map();
+  const k = new Map(a.map((u) => [u.id, u])), T = new Map(e.map((u) => [u.id, u])), L = /* @__PURE__ */ new Map();
   let w = null;
   if (d && i) {
     w = [];
     for (const p of d) {
       const y = k.get(p.task_id);
       if (!y) continue;
-      const N = T.get(y.project_id)?.settings?.[kt] ?? {}, b = typeof N[p.id] == "string" ? N[p.id] : p.id;
-      B.set(b, p);
-      const O = Number(p.minutes_spent) || 0, G = (r.get(y.project_id) ?? []).find(
-        (nt) => nt.id === p.member_id
+      const N = T.get(y.project_id)?.settings?.[$t] ?? {}, b = typeof N[p.id] == "string" ? N[p.id] : p.id;
+      L.set(b, p);
+      const O = Number(p.minutes_spent) || 0, q = (r.get(y.project_id) ?? []).find(
+        (st) => st.id === p.member_id
       );
       w.push({
         syncId: b,
@@ -850,7 +864,7 @@ async function en(t) {
         minutes: O,
         seconds: O * 60,
         note: p.note ?? "",
-        ...G ? { member: zt(G) } : {},
+        ...q ? { member: Kt(q) } : {},
         createdAt: p.created_at,
         updatedAt: p.updated_at || p.created_at
       });
@@ -859,7 +873,7 @@ async function en(t) {
     for (const [p, y] of $) u.set(y.id, p);
     for (const p of w)
       if (!p.taskSyncId) {
-        const y = B.get(p.syncId);
+        const y = L.get(p.syncId);
         p.taskSyncId = (y && u.get(y.task_id)) ?? "";
       }
   }
@@ -875,11 +889,11 @@ async function en(t) {
     sprintRecords: g,
     sprintBySync: h,
     timeLogRecords: w,
-    logBySync: B,
+    logBySync: L,
     localTimeLogs: d ?? []
   };
 }
-function nn(t, e) {
+function an(t, e) {
   return {
     format: "paca-sync",
     version: 1,
@@ -899,21 +913,21 @@ const x = (t) => {
   const e = t?.message ?? String(t);
   return /Failed to fetch|NetworkError|Load failed/i.test(e) ? "ارتباط با سرور محلی پاکا برقرار نشد" : e;
 };
-async function sn(t, e, a) {
+async function on(t, e, a) {
   const s = {
     title: e.title || "(بدون عنوان)",
-    custom_fields: { ...ot(e), [v]: e.syncId }
+    custom_fields: { ...it(e), [v]: e.syncId }
   };
   try {
     return await S(`/projects/${t}/tasks`, {
       method: "POST",
       body: JSON.stringify({
         ...s,
-        custom_fields: { ...e.fields ?? {}, ...ot(e), [v]: e.syncId },
-        description: At(e) ?? void 0,
+        custom_fields: { ...e.fields ?? {}, ...it(e), [v]: e.syncId },
+        description: Tt(e) ?? void 0,
         importance: e.importance ?? 0,
         tags: e.tags ?? [],
-        ...bt(e, null, a)
+        ...At(e, null, a)
       })
     });
   } catch (o) {
@@ -924,11 +938,11 @@ async function sn(t, e, a) {
     }).catch((d) => {
       throw d instanceof _ ? d : new Error(`${x(o)} / ${x(d)}`);
     }), r = [
-      { description: At(e) ?? void 0 },
+      { description: Tt(e) ?? void 0 },
       { importance: e.importance ?? 0 },
       { tags: e.tags ?? [] },
-      ...e.fields ? [{ custom_fields: { ...e.fields, ...ot(e), [v]: e.syncId } }] : [],
-      ...Object.entries(bt(e, null, a)).map(([d, i]) => ({ [d]: i }))
+      ...e.fields ? [{ custom_fields: { ...e.fields, ...it(e), [v]: e.syncId } }] : [],
+      ...Object.entries(At(e, null, a)).map(([d, i]) => ({ [d]: i }))
     ];
     for (const d of r)
       try {
@@ -942,7 +956,7 @@ async function sn(t, e, a) {
     return n;
   }
 }
-async function an(t, e) {
+async function rn(t, e) {
   if (!e) return 0;
   const a = new Set(e.projects.map((n) => n.syncId)), s = (n) => (n || "").replace(/\s+/g, " ").trim();
   let o = 0;
@@ -964,7 +978,7 @@ async function an(t, e) {
   }
   return o;
 }
-async function on(t, e, a = /* @__PURE__ */ new Set()) {
+async function cn(t, e, a = /* @__PURE__ */ new Set()) {
   const s = {
     createdProjects: 0,
     createdTasks: 0,
@@ -993,11 +1007,11 @@ async function on(t, e, a = /* @__PURE__ */ new Set()) {
           body: JSON.stringify({
             name: i.name,
             description: i.description ?? "",
-            task_id_prefix: un(i.name, i.syncId),
+            task_id_prefix: pn(i.name, i.syncId),
             settings: {
               [v]: i.syncId,
-              [U]: V(i),
-              [z]: i.updatedAt
+              [z]: Z(i),
+              [H]: i.updatedAt
             }
           })
         });
@@ -1011,9 +1025,9 @@ async function on(t, e, a = /* @__PURE__ */ new Set()) {
     }
     r.set(i.syncId, c.id), s.presentProjects.push(i.syncId);
     const f = o.get(i.syncId);
-    if (!f || V(f) === V(i) || Date.parse(i.updatedAt) <= Date.parse(f.updatedAt)) continue;
+    if (!f || Z(f) === Z(i) || Date.parse(i.updatedAt) <= Date.parse(f.updatedAt)) continue;
     const m = { ...c.settings ?? {} };
-    m[v] = i.syncId, m[U] = V(i), m[z] = i.updatedAt;
+    m[v] = i.syncId, m[z] = Z(i), m[H] = i.updatedAt;
     try {
       await S(`/projects/${c.id}`, {
         method: "PATCH",
@@ -1042,7 +1056,7 @@ async function on(t, e, a = /* @__PURE__ */ new Set()) {
         continue;
       }
       try {
-        const h = await sn(
+        const h = await on(
           g,
           i,
           e.statusesByProject.get(g) ?? []
@@ -1055,17 +1069,17 @@ async function on(t, e, a = /* @__PURE__ */ new Set()) {
       continue;
     }
     const f = n.get(i.syncId);
-    if (!f || Ot(f) === Ot(i) || Date.parse(i.updatedAt) <= Date.parse(f.updatedAt)) continue;
+    if (!f || Dt(f) === Dt(i) || Date.parse(i.updatedAt) <= Date.parse(f.updatedAt)) continue;
     d.push(i);
     const m = { ...c.custom_fields ?? {} }, l = (g) => S(`/projects/${c.project_id}/tasks/${c.id}`, {
       method: "PATCH",
       body: JSON.stringify({
         title: i.title,
-        description: At(i) ?? void 0,
+        description: Tt(i) ?? void 0,
         importance: i.importance ?? 0,
         tags: i.tags ?? [],
-        custom_fields: { ...m, ...g ? i.fields ?? {} : {}, ...ot(i), [v]: i.syncId },
-        ...bt(i, c, e.statusesByProject.get(c.project_id) ?? [])
+        custom_fields: { ...m, ...g ? i.fields ?? {} : {}, ...it(i), [v]: i.syncId },
+        ...At(i, c, e.statusesByProject.get(c.project_id) ?? [])
       })
     });
     try {
@@ -1081,16 +1095,16 @@ async function on(t, e, a = /* @__PURE__ */ new Set()) {
       s.failures.push(`کار «${i.title}» به‌روز نشد: ${x(g)}`);
     }
   }
-  if (await rn(t, e, s), await cn(d, e, s), e.timeLogRecords && Array.isArray(t.timeLogs))
+  if (await dn(t, e, s), await ln(d, e, s), e.timeLogRecords && Array.isArray(t.timeLogs))
     try {
-      await ln(t, e, a, s);
+      await fn(t, e, a, s);
     } catch (i) {
       if (i instanceof _) throw i;
       s.failures.push(`زمان‌های ثبت‌شده منتقل نشدند: ${x(i)}`);
     }
   return s;
 }
-async function rn(t, e, a) {
+async function dn(t, e, a) {
   if (!Array.isArray(t.sprints)) return;
   const s = new Map(e.sprintRecords.map((n) => [n.syncId, n])), o = (n) => n && !Number.isNaN(Date.parse(n)) ? new Date(n).toISOString() : null;
   for (const n of t.sprints) {
@@ -1119,11 +1133,11 @@ async function rn(t, e, a) {
         if (!f?.id) continue;
         e.sprintBySync.set(n.syncId, f);
         const m = { ...r.settings ?? {} };
-        m[$t] = { ...m[$t] ?? {}, [f.id]: n.syncId }, await S(`/projects/${r.id}`, { method: "PATCH", body: JSON.stringify({ settings: m }) }), r.settings = m, a.sprints += 1;
+        m[bt] = { ...m[bt] ?? {}, [f.id]: n.syncId }, await S(`/projects/${r.id}`, { method: "PATCH", body: JSON.stringify({ settings: m }) }), r.settings = m, a.sprints += 1;
         continue;
       }
       const c = s.get(n.syncId);
-      if (!c || Pt(c) === Pt(n) || Date.parse(n.updatedAt) <= Date.parse(c.updatedAt)) continue;
+      if (!c || Et(c) === Et(n) || Date.parse(n.updatedAt) <= Date.parse(c.updatedAt)) continue;
       try {
         await S(`/projects/${r.id}/sprints/${d.id}`, {
           method: "PATCH",
@@ -1140,7 +1154,7 @@ async function rn(t, e, a) {
     }
   }
 }
-async function cn(t, e, a) {
+async function ln(t, e, a) {
   const s = [...t].sort((o, n) => +(n.typeName === "Epic") - +(o.typeName === "Epic"));
   for (const o of s) {
     if (o.typeName === void 0 && o.parentSyncId === void 0 && o.storyPoints === void 0) continue;
@@ -1148,7 +1162,7 @@ async function cn(t, e, a) {
     if (!n) continue;
     const r = {};
     if (o.typeName !== void 0) {
-      e.typesByProject.has(n.project_id) || e.typesByProject.set(n.project_id, await ue(n.project_id));
+      e.typesByProject.has(n.project_id) || e.typesByProject.set(n.project_id, await pe(n.project_id));
       let d = e.typesByProject.get(n.project_id) ?? [], i = o.typeName ? d.find((f) => f.name === o.typeName) : void 0;
       if (o.typeName && !i)
         try {
@@ -1184,7 +1198,7 @@ async function cn(t, e, a) {
       }
   }
 }
-function bt(t, e, a) {
+function At(t, e, a) {
   const s = {};
   if (t.statusName !== void 0 || t.statusCategory !== void 0) {
     const o = a.find((n) => n.name === t.statusName) ?? a.find((n) => n.category === t.statusCategory);
@@ -1195,17 +1209,17 @@ function bt(t, e, a) {
     ["dueDate", "due_date"]
   ]) {
     const r = t[o];
-    r !== void 0 && K(r) !== K(e?.[n] ?? null) && (r === null ? s[n] = null : Number.isNaN(Date.parse(r)) || (s[n] = new Date(r).toISOString()));
+    r !== void 0 && Y(r) !== Y(e?.[n] ?? null) && (r === null ? s[n] = null : Number.isNaN(Date.parse(r)) || (s[n] = new Date(r).toISOString()));
   }
   return s;
 }
-function At(t) {
+function Tt(t) {
   const e = t.description;
   if (Array.isArray(e)) return e;
   const a = typeof e == "string" ? e : t.descriptionMarkdown ?? null;
-  return typeof a != "string" ? e ?? null : dn(a);
+  return typeof a != "string" ? e ?? null : un(a);
 }
-function dn(t) {
+function un(t) {
   const e = { textColor: "default", backgroundColor: "default", textAlignment: "right" }, a = (o) => o.split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(
     (n) => n.startsWith("**") && n.endsWith("**") ? { type: "text", text: n.slice(2, -2), styles: { bold: !0 } } : { type: "text", text: n, styles: {} }
   ), s = [];
@@ -1213,11 +1227,11 @@ function dn(t) {
     const n = o.trimEnd();
     if (!n.trim()) continue;
     const r = n.match(/^(#{1,3})\s+(.*)$/), d = n.match(/^\s*[-*•]\s+(.*)$/), i = n.match(/^\s*[0-9۰-۹]+[.)]\s+(.*)$/);
-    r ? s.push({ id: H(), type: "heading", props: { ...e, level: r[1].length }, content: a(r[2]), children: [] }) : d ? s.push({ id: H(), type: "bulletListItem", props: e, content: a(d[1]), children: [] }) : i ? s.push({ id: H(), type: "numberedListItem", props: e, content: a(i[1]), children: [] }) : s.push({ id: H(), type: "paragraph", props: e, content: a(n), children: [] });
+    r ? s.push({ id: K(), type: "heading", props: { ...e, level: r[1].length }, content: a(r[2]), children: [] }) : d ? s.push({ id: K(), type: "bulletListItem", props: e, content: a(d[1]), children: [] }) : i ? s.push({ id: K(), type: "numberedListItem", props: e, content: a(i[1]), children: [] }) : s.push({ id: K(), type: "paragraph", props: e, content: a(n), children: [] });
   }
   return s;
 }
-async function ln(t, e, a, s) {
+async function fn(t, e, a, s) {
   const o = /* @__PURE__ */ new Map();
   for (const c of e.timeLogRecords ?? []) o.set(c.syncId, c);
   const n = /* @__PURE__ */ new Map(), r = (c) => {
@@ -1226,25 +1240,25 @@ async function ln(t, e, a, s) {
   }, d = async (c, f, m) => {
     const l = e.projects.find((A) => A.id === c);
     if (!l) return;
-    const g = r(l), h = { ...g[kt] ?? {} };
-    h[f] = m, g[kt] = h, await S(`/projects/${c}`, {
+    const g = r(l), h = { ...g[$t] ?? {} };
+    h[f] = m, g[$t] = h, await S(`/projects/${c}`, {
       method: "PATCH",
       body: JSON.stringify({ settings: g })
     }), l.settings = g;
   }, i = /* @__PURE__ */ new Set();
   for (const c of t.timeLogs ?? []) {
     if (c.deleted) continue;
-    const f = Qt(c), m = String(c.date ?? "").slice(0, 10);
+    const f = Zt(c), m = String(c.date ?? "").slice(0, 10);
     if (!f || !/^\d{4}-\d{2}-\d{2}$/.test(m)) continue;
     const l = e.logBySync.get(c.syncId);
     if (l) {
       const I = o.get(c.syncId);
-      if (!I || Dt(I) === Dt(c) || Date.parse(c.updatedAt) <= Date.parse(I.updatedAt)) continue;
+      if (!I || xt(I) === xt(c) || Date.parse(c.updatedAt) <= Date.parse(I.updatedAt)) continue;
       const $ = e.tasks.find((k) => k.id === l.task_id);
       if (!$) continue;
       try {
         await S(
-          `/plugins/${ct}/projects/${$.project_id}/tasks/${$.id}/time-logs/${l.id}`,
+          `/plugins/${dt}/projects/${$.project_id}/tasks/${$.id}/time-logs/${l.id}`,
           {
             method: "PATCH",
             body: JSON.stringify({ spent_date: m, minutes_spent: f, note: c.note ?? "" })
@@ -1268,7 +1282,7 @@ async function ln(t, e, a, s) {
     let A = null;
     try {
       A = await S(
-        `/plugins/${ct}/projects/${g.project_id}/tasks/${g.id}/time-logs`,
+        `/plugins/${dt}/projects/${g.project_id}/tasks/${g.id}/time-logs`,
         {
           method: "POST",
           body: JSON.stringify({ spent_date: m, minutes_spent: f, note: c.note ?? "" })
@@ -1282,11 +1296,11 @@ async function ln(t, e, a, s) {
   }
   i.size && (t.timeLogs = (t.timeLogs ?? []).filter((c) => !i.has(c.syncId)));
 }
-function un(t, e) {
+function pn(t, e) {
   const a = (t || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), s = (e || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   return ((a.length >= 2 ? a.slice(0, 4) : "P") + s.slice(-4)).slice(0, 10) || "PACA";
 }
-async function fn(t, e) {
+async function yn(t, e) {
   const a = [];
   for (const s of t.projects) {
     if (!s.deleted) continue;
@@ -1308,7 +1322,7 @@ async function fn(t, e) {
   }
   return a;
 }
-function Ht(t) {
+function Yt(t) {
   if (!t) return "";
   const e = [...t.projects].sort((n, r) => n.syncId.localeCompare(r.syncId)).map((n) => [n.syncId, n.name, n.description, n.updatedAt, !!n.deleted]), a = [...t.tasks].sort((n, r) => n.syncId.localeCompare(r.syncId)).map((n) => [
     n.syncId,
@@ -1332,19 +1346,19 @@ function Ht(t) {
   ]), s = [...t.timeLogs ?? []].sort((n, r) => n.syncId.localeCompare(r.syncId)).map((n) => [n.syncId, n.taskSyncId, n.date, n.minutes, n.note, n.updatedAt, !!n.deleted]), o = [...t.sprints ?? []].sort((n, r) => n.syncId.localeCompare(r.syncId)).map((n) => [n.syncId, n.projectSyncId, n.name, n.goal, n.startDate, n.endDate, n.status, n.updatedAt, !!n.deleted]);
   return JSON.stringify([e, a, s, o]);
 }
-function pn(t) {
+function gn(t) {
   if (!t || !t.trim()) return null;
   try {
     const e = JSON.parse(t);
-    return qt(e) ? e : null;
+    return Qt(e) ? e : null;
   } catch {
     return null;
   }
 }
-const fe = "paca-sync.known-projects";
-function yn() {
+const ye = "paca-sync.known-projects";
+function mn() {
   try {
-    const t = localStorage.getItem(fe);
+    const t = localStorage.getItem(ye);
     if (!t) return null;
     const e = JSON.parse(t);
     return Array.isArray(e) ? new Set(e.map(String)) : null;
@@ -1352,13 +1366,13 @@ function yn() {
     return null;
   }
 }
-function gn(t) {
+function hn(t) {
   try {
-    localStorage.setItem(fe, JSON.stringify(t));
+    localStorage.setItem(ye, JSON.stringify(t));
   } catch {
   }
 }
-function mn(t, e, a) {
+function wn(t, e, a) {
   const s = (/* @__PURE__ */ new Date()).toISOString(), o = [], n = /* @__PURE__ */ new Set();
   a && ![...a].some((c) => e.has(c)) && (a = null);
   const r = t.projects.map((c) => c.deleted ? (n.add(c.syncId), c) : a && a.has(c.syncId) && !e.has(c.syncId) ? (n.add(c.syncId), o.push(c.name), { ...c, deleted: !0, updatedAt: s }) : c);
@@ -1370,97 +1384,97 @@ function mn(t, e, a) {
   );
   return { bundle: { ...t, projects: r, tasks: d, ...i ? { timeLogs: i } : {} }, deletedHere: o };
 }
-let W = null;
-const dt = "paca-sync.quick";
-function hn() {
+let Q = null;
+const lt = "paca-sync.quick";
+function Sn() {
   try {
-    const t = JSON.parse(localStorage.getItem(dt) || "null");
+    const t = JSON.parse(localStorage.getItem(lt) || "null");
     return t && typeof t.stamp == "string" ? t : null;
   } catch {
     return null;
   }
 }
-function pe() {
+function ge() {
   try {
-    return `${ne()}:${JSON.stringify(et())}`;
+    return `${ae()}:${JSON.stringify(nt())}`;
   } catch {
     return "";
   }
 }
-async function wn(t, e) {
-  const a = await le();
+async function _n(t, e) {
+  const a = await fe();
   try {
-    a ? localStorage.setItem(dt, JSON.stringify({ stamp: a, file: de(t), here: e, link: pe() })) : localStorage.removeItem(dt);
+    a ? localStorage.setItem(lt, JSON.stringify({ stamp: a, file: ue(t), here: e, link: ge() })) : localStorage.removeItem(lt);
   } catch {
   }
 }
-function Sn() {
+function In() {
   try {
-    localStorage.removeItem(dt);
+    localStorage.removeItem(lt);
   } catch {
   }
 }
-function _n(t = {}) {
-  return W || (W = (async () => {
+function jn(t = {}) {
+  return Q || (Q = (async () => {
     const e = () => Date.now();
     try {
-      if (!et())
+      if (!nt())
         return {
           outcome: "NOT_LINKED",
           message: "هنوز به گوگل درایو یا گیت‌هاب وصل نشده.",
           at: e()
         };
-      if (!ae())
+      if (!ie())
         return {
           outcome: "NEEDS_PERMISSION",
           message: "برای همگام‌سازی، دسترسی گوگل را دوباره تأیید کنید.",
           at: e()
         };
       t.onPhase?.("در حال خواندن فایل همگام‌سازی…");
-      const a = await Ue(), s = pn(a);
-      if (!t.force && s && !Mt()) {
-        const w = hn();
-        if (w && w.link === pe() && w.file === de(a)) {
-          const u = await le();
+      const a = await He(), s = gn(a);
+      if (!t.force && s && !Rt()) {
+        const w = Sn();
+        if (w && w.link === ge() && w.file === ue(a)) {
+          const u = await fe();
           if (u && u === w.stamp)
             return console.info("[paca-sync] nothing changed; full read skipped"), { outcome: "UP_TO_DATE", message: `همه‌چیز به‌روز است. ${w.here}`, at: e() };
         }
       }
-      Sn(), t.onPhase?.("در حال خواندن داده‌های پاکا…");
-      const o = Date.now(), n = await en(
+      In(), t.onPhase?.("در حال خواندن داده‌های پاکا…");
+      const o = Date.now(), n = await sn(
         (w, u) => t.onPhase?.(`در حال خواندن داده‌های پاکا… (${w} از ${u} پروژه)`)
       );
-      console.info(`[paca-sync] read Paca in ${Date.now() - o} ms`), await an(n, s);
-      const r = nn(n, s?.sync?.rev ?? 0), d = yn(), { bundle: i, deletedHere: c } = mn(
-        Wt(r, s) ?? r,
+      console.info(`[paca-sync] read Paca in ${Date.now() - o} ms`), await rn(n, s);
+      const r = an(n, s?.sync?.rev ?? 0), d = mn(), { bundle: i, deletedHere: c } = wn(
+        Vt(r, s) ?? r,
         new Set(n.projectBySync.keys()),
         d
-      ), f = await fn(i, n), m = new Set((s?.timeLogs ?? []).map((w) => w.syncId)), l = await on(i, n, m), g = Ht(s), h = Ht(i), A = l.createdProjects + l.createdTasks + l.updatedProjects + l.updatedTasks + l.createdTimeLogs + l.updatedTimeLogs + l.sprints + c.length + f.length;
+      ), f = await yn(i, n), m = new Set((s?.timeLogs ?? []).map((w) => w.syncId)), l = await cn(i, n, m), g = Yt(s), h = Yt(i), A = l.createdProjects + l.createdTasks + l.updatedProjects + l.updatedTasks + l.createdTimeLogs + l.updatedTimeLogs + l.sprints + c.length + f.length;
       let I = a;
-      if (g !== h || !s || Mt()) {
+      if (g !== h || !s || Rt()) {
         t.onPhase?.("در حال نوشتن فایل همگام‌سازی…");
         const w = Math.max(s?.sync?.rev ?? 0, 0) + 1, u = {
           ...i,
           exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
           sync: {
             rev: w,
-            updatedBy: ne() === "github" ? "paca-github" : "paca-web",
+            updatedBy: ae() === "github" ? "paca-github" : "paca-web",
             updatedAt: (/* @__PURE__ */ new Date()).toISOString()
           }
         };
-        I = JSON.stringify(u), await ze(I);
+        I = JSON.stringify(u), await Ke(I);
       }
-      gn(l.presentProjects);
+      hn(l.presentProjects);
       const $ = i.tasks.filter(
         (w) => !w.deleted && !n.taskBySync.has(w.syncId)
       ), k = (w) => String(w).replace(/\d/g, (u) => "۰۱۲۳۴۵۶۷۸۹"[Number(u)]), T = [];
       l.createdProjects && T.push(`${k(l.createdProjects)} پروژهٔ جدید`), l.createdTasks && T.push(`${k(l.createdTasks)} کار جدید`), l.updatedProjects && T.push(`${k(l.updatedProjects)} پروژهٔ به‌روزشده`), l.updatedTasks && T.push(`${k(l.updatedTasks)} کار به‌روزشده`), l.createdTimeLogs && T.push(`${k(l.createdTimeLogs)} زمان ثبت‌شدهٔ جدید`), l.sprints && T.push(`${k(l.sprints)} اسپرینت جدید یا به‌روزشده`), l.updatedTimeLogs && T.push(`${k(l.updatedTimeLogs)} زمان به‌روزشده`), c.length && T.push(`حذف پروژهٔ ${c.map((w) => `«${w}»`).join("، ")} در فایل ثبت شد`), f.length && T.push(`پروژهٔ ${f.map((w) => `«${w}»`).join("، ")} که جای دیگر حذف شده بود این‌جا هم حذف شد`);
-      const B = `در این دستگاه: ${k(n.projects.length + l.createdProjects)} پروژه و ${k(n.taskBySync.size)} کار (کارها در «بک‌لاگ محصول» هر پروژه).`;
-      if (!l.failures.length && !$.length && A === 0 && n.timeLogRecords && await wn(I, B), l.failures.length || $.length) {
+      const L = `در این دستگاه: ${k(n.projects.length + l.createdProjects)} پروژه و ${k(n.taskBySync.size)} کار (کارها در «بک‌لاگ محصول» هر پروژه).`;
+      if (!l.failures.length && !$.length && A === 0 && n.timeLogRecords && await _n(I, L), l.failures.length || $.length) {
         const w = l.failures.slice(0, 3).join("؛ "), u = l.failures.length > 3 ? ` و ${k(l.failures.length - 3)} مورد دیگر` : "";
         return {
           outcome: "PARTIAL",
-          message: `همگام‌سازی ناقص ماند: ${k(Math.max($.length, l.failures.length))} مورد از فایل به پاکا نیامد.` + (w ? ` ${w}${u}.` : "") + (T.length ? ` انجام‌شده: ${T.join("، ")}.` : "") + ` ${B}`,
+          message: `همگام‌سازی ناقص ماند: ${k(Math.max($.length, l.failures.length))} مورد از فایل به پاکا نیامد.` + (w ? ` ${w}${u}.` : "") + (T.length ? ` انجام‌شده: ${T.join("، ")}.` : "") + ` ${L}`,
           at: e(),
           created: l.createdProjects + l.createdTasks + l.createdTimeLogs,
           updated: l.updatedProjects + l.updatedTasks + l.updatedTimeLogs,
@@ -1469,7 +1483,7 @@ function _n(t = {}) {
       }
       return A > 0 ? {
         outcome: "MERGED",
-        message: `همگام‌سازی انجام شد؛ ${T.join("، ")}. ${B}`,
+        message: `همگام‌سازی انجام شد؛ ${T.join("، ")}. ${L}`,
         at: e(),
         created: l.createdProjects + l.createdTasks + l.createdTimeLogs,
         updated: l.updatedProjects + l.updatedTasks + l.updatedTimeLogs
@@ -1477,7 +1491,7 @@ function _n(t = {}) {
         outcome: "PUSHED",
         message: "تغییرات پاکا ذخیره شد.",
         at: e()
-      } : { outcome: "UP_TO_DATE", message: `همه‌چیز به‌روز است. ${B}`, at: e() } : {
+      } : { outcome: "UP_TO_DATE", message: `همه‌چیز به‌روز است. ${L}`, at: e() } : {
         outcome: "PUSHED",
         message: "فایل همگام‌سازی ساخته شد و داده‌های پاکا در آن ذخیره شد.",
         at: e()
@@ -1498,14 +1512,14 @@ function _n(t = {}) {
         at: e()
       };
     }
-  })(), W.finally(() => {
-    W = null;
+  })(), Q.finally(() => {
+    Q = null;
   }));
 }
-const In = "/api/v1", ye = "paca-agent-autojoin.done";
-async function Q(t, e, a) {
+const kn = "/api/v1", me = "paca-agent-autojoin.done";
+async function V(t, e, a) {
   try {
-    const s = await fetch(In + e, {
+    const s = await fetch(kn + e, {
       method: t,
       credentials: "same-origin",
       headers: { Accept: "application/json", ...a ? { "Content-Type": "application/json" } : {} },
@@ -1518,75 +1532,75 @@ async function Q(t, e, a) {
     return null;
   }
 }
-function at(t) {
+function ot(t) {
   if (Array.isArray(t)) return t;
   const e = t;
   return (e?.items ?? e?.projects ?? e?.agents ?? []) || [];
 }
-function jn() {
+function $n() {
   try {
-    return new Set(JSON.parse(localStorage.getItem(ye) || "[]"));
+    return new Set(JSON.parse(localStorage.getItem(me) || "[]"));
   } catch {
     return /* @__PURE__ */ new Set();
   }
 }
-let gt = !1, Kt = null;
-async function vt(t = !1) {
-  if (gt) return 0;
-  const e = await Rt();
-  if (!t && e && e === Kt) return 0;
+let mt = !1, Gt = null;
+async function Pt(t = !1) {
+  if (mt) return 0;
+  const e = await Ut();
+  if (!t && e && e === Gt) return 0;
   try {
     if (localStorage.getItem("paca-agent-autojoin") === "off") return 0;
   } catch {
   }
-  gt = !0;
+  mt = !0;
   let a = 0;
   try {
-    const s = at(await Q("GET", "/agents/")).filter((r) => r.id);
+    const s = ot(await V("GET", "/agents/")).filter((r) => r.id);
     if (!s.length) return 0;
-    const o = at(await Q("GET", "/projects?page_size=100")).filter((r) => r.id), n = jn();
+    const o = ot(await V("GET", "/projects?page_size=100")).filter((r) => r.id), n = $n();
     for (const r of o) {
       const d = String(r.id), i = s.filter((l) => !n.has(`${d}:${l.id}`));
       if (!i.length) continue;
-      const c = at(await Q("GET", `/projects/${d}/members?page_size=100`)), f = new Set(c.map((l) => String(l.agent_id ?? "")).filter(Boolean)), m = i.filter((l) => !f.has(String(l.id)));
+      const c = ot(await V("GET", `/projects/${d}/members?page_size=100`)), f = new Set(c.map((l) => String(l.agent_id ?? "")).filter(Boolean)), m = i.filter((l) => !f.has(String(l.id)));
       for (const l of i) f.has(String(l.id)) && n.add(`${d}:${l.id}`);
       if (m.length) {
-        const l = at(await Q("GET", `/projects/${d}/roles`)), g = l.find((h) => String(h.name).toLowerCase() === "editor") ?? l.find((h) => String(h.name).toLowerCase() === "admin") ?? l[0];
+        const l = ot(await V("GET", `/projects/${d}/roles`)), g = l.find((h) => String(h.name).toLowerCase() === "editor") ?? l.find((h) => String(h.name).toLowerCase() === "admin") ?? l[0];
         if (!g) continue;
         for (const h of m)
-          await Q("POST", `/projects/${d}/members`, {
+          await V("POST", `/projects/${d}/members`, {
             agent_id: h.id,
             role_ids: [g.id]
           }) && (a++, n.add(`${d}:${h.id}`));
       }
     }
     try {
-      localStorage.setItem(ye, JSON.stringify([...n]));
+      localStorage.setItem(me, JSON.stringify([...n]));
     } catch {
     }
-    Kt = await Rt();
+    Gt = await Ut();
   } finally {
-    gt = !1;
+    mt = !1;
   }
   return a;
 }
-setTimeout(() => void vt(), 8e3);
-setInterval(() => void vt(), 6e4);
-window.addEventListener("paca-sync-merged", () => void vt(!0));
-let Yt = 0;
-async function ut(t = !1) {
-  if (!(!et() || !Je() || !ae()) && !location.pathname.includes("/plugin-pages/com.karnameh.drive-sync") && !(!t && Date.now() - Yt < 2e4)) {
-    Yt = Date.now();
+setTimeout(() => void Pt(), 8e3);
+setInterval(() => void Pt(), 6e4);
+window.addEventListener("paca-sync-merged", () => void Pt(!0));
+let qt = 0;
+async function ft(t = !1) {
+  if (!(!nt() || !Re() || !ie()) && !location.pathname.includes("/plugin-pages/com.karnameh.drive-sync") && !(!t && Date.now() - qt < 2e4)) {
+    qt = Date.now();
     try {
-      const e = await _n();
-      Me(e), (e.outcome === "MERGED" || e.outcome === "PARTIAL") && (Ke(), window.dispatchEvent(new CustomEvent("paca-sync-merged", { detail: e })));
+      const e = await jn();
+      Fe(e), (e.outcome === "MERGED" || e.outcome === "PARTIAL") && (Ge(), window.dispatchEvent(new CustomEvent("paca-sync-merged", { detail: e })));
     } catch {
     }
   }
 }
-setTimeout(() => void ut(!0), 6e3);
-setInterval(() => void ut(), 6e4);
+setTimeout(() => void ft(!0), 6e3);
+setInterval(() => void ft(), 6e4);
 document.addEventListener("visibilitychange", () => {
-  document.visibilityState === "visible" && ut();
+  document.visibilityState === "visible" && ft();
 });
-window.addEventListener("online", () => void ut(!0));
+window.addEventListener("online", () => void ft(!0));
